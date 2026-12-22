@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wrectangular Design</title>
+<style>
+html, body { height: 100%; margin: 0; background: #ccc; }
+body { display: flex; align-items: center; justify-content: center; }
+/* the original movie is 650 x 450 */
+#movie { width: 650px; max-width: 100vw; aspect-ratio: 650 / 450; }
+#movie ruffle-player, #movie object, #movie embed { width: 100%; height: 100%; display: block; }
+noscript { font: 14px Arial, Helvetica, sans-serif; }
+</style>
+<script>
+/* Flash is gone from browsers, so Ruffle (ruffle.rs, hosted here) plays the original movie. */
+window.RufflePlayer = window.RufflePlayer || {};
+window.RufflePlayer.config = {
+  polyfills: false,
+  autoplay: "on",
+  unmuteOverlay: "hidden",
+  letterbox: "off",
+  backgroundColor: "#CCCCCC",
+  splashScreen: false,
+  allowFullscreen: false
+};
+</script>
+<script src="ruffle/ruffle.js"></script>
+</head>
+<body>
+<div id="movie"><noscript>This site is a Flash movie from 2005. It needs JavaScript to play.</noscript></div>
+<script>
+window.addEventListener("load", function () {
+  var player = window.RufflePlayer.newest().createPlayer();
+  document.getElementById("movie").appendChild(player);
+  player.ruffle().load({ url: "wrect.swf", base: "./" });
+
+  /* On computers without graphics acceleration Ruffle covers the movie with a
+     notice, which swallows the first click. The movie runs fine, so skip it. */
+  var notice = player.shadowRoot && player.shadowRoot.getElementById("hardware-acceleration-modal");
+  if (notice) notice.style.display = "none";
+});
+</script>
+</body>
+</html>
