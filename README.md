@@ -14,6 +14,6 @@ The Web Archive never saved the original `site_shots/*.jpg`. These were re-creat
 - Tour Spiel, Blood Party and Gearhead Auto have no archived copy, so `tourspiel1-4`, `bloodparty1-2` and `gearhead1` are "Screenshot lost" cards.
 - If an original turns up, save it over the file with the same name. They are 275x255 JPEGs.
 
-## Still missing
+## Mission text
 
-- `mission.txt`: text for the Mission section, in the form `mission=Your text here`
+The original `mission.txt` is lost, so it holds a stand-in line. To change it, edit the file and keep the form `mission=Your text here`.
