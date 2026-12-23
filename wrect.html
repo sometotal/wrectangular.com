@@ -8,7 +8,9 @@
 html, body { height: 100%; margin: 0; background: #ccc; }
 body { display: flex; align-items: center; justify-content: center; }
 /* the original movie is 650 x 450 */
-#movie { width: 650px; max-width: 100vw; aspect-ratio: 650 / 450; }
+#movie { width: 650px; max-width: 100vw; aspect-ratio: 650 / 450; position: relative; }
+#wait { position: absolute; z-index: 1; inset: 0; margin: 0; display: flex; align-items: center; justify-content: center; font: 12px Arial, Helvetica, sans-serif; color: #333; pointer-events: none; }
+#wait[hidden] { display: none; }
 #movie ruffle-player, #movie object, #movie embed { width: 100%; height: 100%; display: block; }
 noscript { font: 14px Arial, Helvetica, sans-serif; }
 </style>
@@ -28,10 +30,15 @@ window.RufflePlayer.config = {
 <script src="ruffle/ruffle.js"></script>
 </head>
 <body>
-<div id="movie"><noscript>This site is a Flash movie from 2005. It needs JavaScript to play.</noscript></div>
+<div id="movie"><noscript>This site is a Flash movie from 2005. It needs JavaScript to play.</noscript><p id="wait" hidden>loading... please wait</p></div>
 <script>
 window.addEventListener("load", function () {
+  /* The player is a large download, so say so until the movie starts. */
+  var wait = document.getElementById("wait");
+  wait.hidden = false;
+
   var player = window.RufflePlayer.newest().createPlayer();
+  player.addEventListener("loadeddata", function () { wait.remove(); });
   document.getElementById("movie").appendChild(player);
   player.ruffle().load({ url: "wrect.swf", base: "./" });
 
